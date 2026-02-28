@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THIMMY Influencer Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" as="style" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="sidebar-logo">THIMMY</a>
+            <ul class="nav-links">
+                <li><a href="#" class="active">대시보드</a></li>
+                <li><a href="#">판매 관리</a></li>
+                <li><a href="#">정산 내역</a></li>
+                <li><a href="#">홍보 링크 생성</a></li>
+                <li><a href="#">내 프로필</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h2>홍길동님, 안녕하세요!<span class="red-dot">.</span></h2>
+                <span class="live-indicator">LIVE MONITORING</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">오늘의 매출</span>
+                    <span class="stat-value">₩ 2,450,000</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">오늘의 주문</span>
+                    <span class="stat-value">142 건</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">정산 예정액</span>
+                    <span class="stat-value">₩ 8,920,000</span>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>시간대별 실시간 판매 현황 (Cafe24 연동)</h3>
+                <canvas id="salesChart"></canvas>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('salesChart').getContext('2d');
+            let data = [12, 19, 3, 5, 2, 3, 10, 15, 20, 25, 22, 30];
+
+            const salesChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['12시', '1시', '2시', '3시', '4시', '5시', '6시', '7시', '8시', '9시', '10시', '11시'],
+                    datasets: [{
+                        label: '실시간 매출 (건수)',
+                        data: data,
+                        borderColor: '#001A3D',
+                        backgroundColor: 'rgba(0, 26, 61, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            // Simulate real-time data update
+            setInterval(() => {
+                const newValue = Math.floor(Math.random() * 40);
+                salesChart.data.datasets[0].data.shift();
+                salesChart.data.datasets[0].data.push(newValue);
+                salesChart.update();
+            }, 3000);
+        });
+    </script>
+</body>
+
+</html>

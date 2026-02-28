@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THIMMY 주문결제</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="payment-page">
+    <div class="payment-container">
+        <div class="payment-header">
+            <h1 style="color: var(--primary-color);">THIMMY</h1>
+            <span>주문/결제</span>
+        </div>
+
+        <section class="order-info">
+            <h3>주문 상품 정보</h3>
+            <div class="order-item">
+                <span>[THIMMY Exclusive] 프리미엄 공동구매 상품 A</span>
+                <strong>₩ 49,000</strong>
+            </div>
+            <p style="margin-top: 10px; color: #666; font-size: 0.9rem;">인플루언서 <strong>홍길동</strong> 추천 상품</p>
+        </section>
+
+        <section class="shipping-info">
+            <h3>배송지 정보</h3>
+            <div class="form-group">
+                <label>받으시는 분</label>
+                <input type="text" placeholder="이름을 입력하세요">
+            </div>
+            <div class="form-group">
+                <label>휴대폰 번호</label>
+                <input type="text" placeholder="010-0000-0000">
+            </div>
+            <div class="form-group">
+                <label>배송지 주소</label>
+                <input type="text" placeholder="주소를 검색하세요" style="margin-bottom: 5px;">
+                <input type="text" placeholder="상세 주소를 입력하세요">
+            </div>
+        </section>
+
+        <section class="payment-method">
+            <h3>결제 수단</h3>
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <button
+                    style="flex: 1; padding: 15px; border: 1px solid var(--primary-color); background: white;">신용카드</button>
+                <button style="flex: 1; padding: 15px; border: 1px solid #ddd; background: white;">가상계좌</button>
+                <button style="flex: 1; padding: 15px; border: 1px solid #ddd; background: white;">카카오페이</button>
+            </div>
+        </section>
+
+        <button class="pay-btn">₩ 49,000 결제하기</button>
+
+        <div class="sub-admin-footer">
+            Powered by Cafe24 & THIMMY Sub-admin System
+        </div>
+    </div>
+</body>
+
+</html>
